@@ -82,7 +82,7 @@ body[data-theme=plum]{
 .showcase{--collection-ground:var(--gallery-paper)}
 .showcase .works,.showcase .feature{
   color:var(--gallery-ink);
-  background:linear-gradient(to bottom,var(--gallery-paper) 0%,color-mix(in srgb,var(--gallery-paper) 69%,#f6efe5) 94%);
+  background:linear-gradient(to bottom,var(--gallery-paper) 0%,var(--showcase-floor,#f5efe6) 94%);
   position:relative;
 }
 .showcase .feature{--join-height:clamp(104px,16vw,220px);padding-top:calc(var(--join-height) + clamp(14px,2vw,30px))}
@@ -107,3 +107,28 @@ body>footer{color:var(--gallery-ink);background:linear-gradient(115deg,color-mix
 
 /* Keep document footers on the same paper as the surrounding page. */
 body>footer:has(.footerlinks){background:transparent;border-top:0}
+
+
+/* Safari on Duo tints its system column from the page canvas. The canvas,
+   collection and footer share one opaque color; safe insets move text only. */
+:root[data-showcase-theme]{--showcase-floor:#f5efe6;background-color:var(--showcase-floor)}
+:root[data-showcase-theme=sage]{--showcase-floor:#f3f0e3}
+:root[data-showcase-theme=plum]{--showcase-floor:#f4ebea}
+:root[data-showcase-theme=twilight]{--showcase-floor:#f0efe9}
+.showcase{background-color:var(--showcase-floor)}
+.showcase .mast{
+  height:calc(76px + env(safe-area-inset-top,0px));
+  padding-top:env(safe-area-inset-top,0px);
+}
+.showcase :is(.stage,.works,.feature),.showcase>footer,.showcase .mast{
+  padding-left:max(5vw,24px,calc(env(safe-area-inset-left,0px) + 12px));
+  padding-right:max(5vw,24px,calc(env(safe-area-inset-right,0px) + 12px));
+}
+.showcase>footer{background:var(--showcase-floor);border-top:0;padding-bottom:calc(27px + env(safe-area-inset-bottom,0px))}
+@media(max-width:760px){
+  .showcase .mast{
+    height:calc(64px + env(safe-area-inset-top,0px));
+    padding-left:max(17px,calc(env(safe-area-inset-left,0px) + 12px));
+    padding-right:max(17px,calc(env(safe-area-inset-right,0px) + 12px));
+  }
+}

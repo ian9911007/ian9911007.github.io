@@ -26,6 +26,7 @@
   if (!scenes.length) return;
   const nodes = Object.fromEntries(['title','description','link','visual','live','copy'].map(name=>[name,doc.getElementById('scene-'+name)]));
   const steps=stage.querySelector('.steps');
+  const chromeTint=doc.querySelector('meta[name=theme-color]');
   const artMount=nodes.visual.querySelector('.art-mount');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   let duo=null,sceneRun=0,sceneFinished=false;
@@ -88,6 +89,9 @@
       const animate=(announce||automatic)&&!reduced.matches && typeof artMount.animate==='function';
       const item=still(s);
       doc.body.dataset.theme=s.theme;
+      doc.documentElement.dataset.showcaseTheme=s.theme;
+      const floor=getComputedStyle(doc.documentElement).getPropertyValue('--showcase-floor').trim();
+      if(floor&&chromeTint)chromeTint.content=floor;
       nodes.title.replaceChildren(...s.title.flatMap((text,k)=>k?[e('br'),doc.createTextNode(text)]:[doc.createTextNode(text)]));
       nodes.description.textContent=s.description;
       const product=doc.body.dataset.catalog!=='all';
