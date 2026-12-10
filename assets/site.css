@@ -104,3 +104,6 @@ body[data-theme=plum]{
 .pill.alt{background:#fff9ee77;color:var(--button-ink);border-color:var(--gallery-edge)}
 .stage-controls button{background:#fffaf07d;border-color:var(--gallery-edge);color:var(--button-ink)}
 body>footer{color:var(--gallery-ink);background:linear-gradient(115deg,color-mix(in srgb,var(--gallery-paper) 87%,#bdcbd0),#f6eee5);border-top:1px solid #b8b0a53d}
+
+/* Keep document footers on the same paper as the surrounding page. */
+body>footer:has(.footerlinks){background:transparent;border-top:0}
