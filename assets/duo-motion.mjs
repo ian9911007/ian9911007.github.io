@@ -177,18 +177,21 @@ export function mountDuo(host) {
       const done=()=>{if(id===token&&!disabled)onComplete?.();};
       const present=async(opening)=>{
         // Hold the last actual frame until the replacement capture is ready.
-        const a=screenInner.show(tent?'idle':key,tent?'/assets/duo/native-190/spread.webp':url,opening?5180:undefined,tent?null:done);
-        const b=screenOuter.show(tent?'tent':opening?'coverIntro':'idle',tent?url:'/assets/duo/native-190/cover.webp',undefined,tent?done:null);
+        const a=screenInner.show(tent?'idle':key,tent?'/assets/duo/native-190/spread.webp':url,opening?5180:undefined,tent?null:done,opening);
+        const b=screenOuter.show(tent?'tent':opening?'coverIntro':'idle',tent?url:'/assets/duo/native-190/cover.webp',undefined,tent?done:null,opening);
         if(!(await Promise.all([a,b])).every(Boolean)||id!==token||disabled)return false;
         const out=tent?-.37:Math.PI;
         const before=opening?Math.PI-.023:fold, from=opening?2*Math.PI-.25:yaw;
         const coverYawOffset=opening?from-(out+before*.5+.38*(before/Math.PI)**2):0;
         if(opening){fold=before;yaw=from;roll=.04;pitch=-.055;offsetX=0;}
         current=key;idleSince=performance.now();
-        change={opening,coverYawOffset,before,after:tent?2.19:0,yawBefore:from,yawAfter:opening?out:adjust(from,out),rollBefore:roll,rollAfter:tent?-Math.PI/2:.045,pitchBefore:pitch,pitchAfter:tent?-.475:-.055,xBefore:offsetX,xAfter:0,start:performance.now()+(opening?4100:0),duration:opening?1050:(animate&&!first?560:1)};
+        change={opening,coverYawOffset,before,after:tent?2.19:0,yawBefore:from,yawAfter:opening?out:adjust(from,out),rollBefore:roll,rollAfter:tent?-Math.PI/2:.045,pitchBefore:pitch,pitchAfter:tent?-.475:-.055,xBefore:offsetX,xAfter:0,start:opening?Infinity:performance.now(),duration:opening?1050:(animate&&!first?560:1)};
         dimensions();render();
         await new Promise(resolve=>requestAnimationFrame(resolve));
-        if(id!==token||disabled)return false;canvas.classList.add('ready');return true;
+        if(id!==token||disabled)return false;
+        canvas.classList.add('ready');
+        if(opening&&change?.opening){change.start=performance.now()+4100;screenInner.start();screenOuter.start();render();}
+        return true;
       };
       if(fromTent){
         // Preserve the final tent frame while the hinge closes; the native

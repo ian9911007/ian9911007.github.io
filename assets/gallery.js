@@ -29,7 +29,7 @@
   const chromeTint=doc.querySelector('meta[name=theme-color]');
   const artMount=nodes.visual.querySelector('.art-mount');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let duo=null,sceneRun=0,sceneFinished=false;
+  let duo=null,sceneRun=0,sceneFinished=false,landing=true;
   const atmosphere=e('div','','atmosphere');
   atmosphere.setAttribute('aria-hidden','true');
   for(let n=0;n<16;n++){
@@ -48,7 +48,7 @@
   function renderDuo(scene,direction=1,animate=false){
     duoHost.hidden=!scene.capture;
     if(!scene.capture){duo?.clear();duoHost.classList.remove('has-webgl');return;}
-    if(!duo)return;
+    if(!duo||(landing&&scene.capture==='open'&&reduced.matches))return;
     const id=++sceneRun;
     duo.show(scene.capture,scene.image,direction,animate,()=>{
       if(id!==sceneRun)return;
@@ -83,11 +83,13 @@
   function go(i,announce=false,direction=1,automatic=false){
     const n=(i+scenes.length)%scenes.length;
     if (n===current && announce && !scenes[n].capture) return;
+    if(announce||automatic)landing=false;
     current=n;sceneFinished=false;++sceneRun;const s=scenes[n];
     const act=()=>{
-      artMount.querySelector('.device-art')?.remove();
+      const initialCover=landing&&s.capture==='open'?artMount.querySelector('.device-art.is-cover'):null;
+      if(!initialCover)artMount.querySelector('.device-art')?.remove();
       const animate=(announce||automatic)&&!reduced.matches && typeof artMount.animate==='function';
-      const item=still(s);
+      const item=initialCover||still(s);
       doc.body.dataset.theme=s.theme;
       doc.documentElement.dataset.showcaseTheme=s.theme;
       const floor=getComputedStyle(doc.documentElement).getPropertyValue('--showcase-floor').trim();
@@ -98,7 +100,7 @@
       nodes.link.href=product?(s.app.store || s.app.support):s.app.href;
       nodes.link.replaceChildren(doc.createTextNode((product?(s.app.store?'在 App Store 查看':'使用說明'):'認識'+s.app.name)+' '),e('span','↗'));
       nodes.link.lastElementChild.setAttribute('aria-hidden','true');
-      artMount.prepend(item);
+      if(!initialCover)artMount.prepend(item);
       renderDuo(s,direction,animate);
       buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
       if(announce)nodes.live.textContent=s.app.name+'，'+s.label+'，第 '+(n+1)+' 幕，共 '+scenes.length+' 幕';

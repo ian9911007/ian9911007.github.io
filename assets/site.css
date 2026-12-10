@@ -132,3 +132,13 @@ body>footer:has(.footerlinks){background:transparent;border-top:0}
     padding-right:max(17px,calc(env(safe-area-inset-right,0px) + 12px));
   }
 }
+
+
+/* The first paint is the closed book. Blend it out only after the first
+   frame of the closed 3D chassis is rendered; never show a spread in between. */
+.device-art.photo-capture.is-cover{max-width:232px;transition:opacity .22s ease}
+.device-art.is-cover:has(+.duo-stage.has-webgl){visibility:visible;opacity:0}
+.device-art.is-cover+.duo-stage .duo-canvas{transition:opacity .22s ease}
+@media(prefers-reduced-motion:reduce){
+  .device-art.photo-capture.is-cover,.device-art.is-cover+.duo-stage .duo-canvas{transition:none}
+}

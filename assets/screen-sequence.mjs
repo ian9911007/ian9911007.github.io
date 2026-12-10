@@ -40,7 +40,7 @@ export function screenSequence(w,h,wake,{outer=false}={}){
   const canvas=cv(w,h),prev=cv(w,h),ctx=canvas.getContext('2d',{alpha:false}),prevCtx=prev.getContext('2d',{alpha:false});
   ctx.fillStyle='#ebdfc7';ctx.fillRect(0,0,w,h);
   const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace;texture.flipY=false;texture.minFilter=T.LinearFilter;texture.generateMipmaps=false;
-  let epoch=0,shownKey='',plan=null,sequence=[],step=0,timer=null,paused=false,hasFrame=false,complete=null;
+  let epoch=0,shownKey='',plan=null,sequence=[],step=0,timer=null,paused=false,hasFrame=false,complete=null,kickoff=null;
   let source=null,video=null,loadingVideo=null,blend=null,lastFrame=-1,quarter=false,photoLayers=null,layoutStarted=null,inkStarted=null;
 
   const strokes=inkPaths.map((d,i)=>{
@@ -130,7 +130,7 @@ export function screenSequence(w,h,wake,{outer=false}={}){
     wake();
   }
   function removeVideo(v){if(!v)return;v.pause();v.removeAttribute('src');v.load();v.remove();}
-  function stopNext(){if(timer){clearTimeout(timer);timer=null;}if(loadingVideo){removeVideo(loadingVideo);loadingVideo=null;}}
+  function stopNext(){kickoff=null;if(timer){clearTimeout(timer);timer=null;}if(loadingVideo){removeVideo(loadingVideo);loadingVideo=null;}}
   function nextAfter(ms,id,then=()=>advance(id)){if(Number.isFinite(ms)&&!paused&&!reduced.matches)timer=setTimeout(()=>{timer=null;if(id===epoch)then();},Math.max(60,ms));}
   function decoded(v){
     if(v.readyState>=2)return Promise.resolve();
@@ -186,9 +186,10 @@ export function screenSequence(w,h,wake,{outer=false}={}){
       }catch{if(id===epoch&&!complete)nextAfter(800,id);}
     }
   }
-  async function show(key,photo,initialDelay,onComplete){
+  async function show(key,photo,initialDelay,onComplete,defer=false){
     const id=++epoch;stopNext();shownKey=key;plan=plans[key];complete=onComplete??null;
     sequence=plan?[...plan.intro,...plan.loop]:[];step=0;
+    const queue=(ms,then)=>{if(defer)kickoff=()=>nextAfter(ms,id,then);else nextAfter(ms,id,then);};
     const held=key==='open'&&!paused&&!reduced.matches?holdOpeningFrame(sequence[0],id):null;
     const u=new URL(photo,location.href);
     const fallbackPath=u.pathname.split('/assets/duo/native-190/')[1]||'spread.webp';
@@ -207,7 +208,7 @@ export function screenSequence(w,h,wake,{outer=false}={}){
       // Paint and hold the first decoded frame itself. The same video element
       // then starts playing, with no still→video color or geometry change.
       const old=video;video=opening;step=1;setFrame(opening,{immediate:true});removeVideo(old);
-      nextAfter(initialDelay??800,id,()=>{
+      queue(initialDelay??800,()=>{
         if(paused||reduced.matches)return;
         waitForEnd(opening,id);opening.play().catch(()=>{});
       });
@@ -216,7 +217,7 @@ export function screenSequence(w,h,wake,{outer=false}={}){
     const old=video;video=null;setFrame(first,{quarter:key==='tent'});removeVideo(old);
     if(plan){for(const s of sequence){if(!s.video)image(s.path).catch(()=>{});}
       // Intro should be visible only once each time the visitor selects a scene.
-      nextAfter(initialDelay??(key==='coverIntro'?3000:key==='open'?800:key==='tent'?550:370),id);
+      queue(initialDelay??(key==='coverIntro'?3000:key==='open'?800:key==='tent'?550:370));
     }
     return true;
   }
@@ -227,5 +228,5 @@ export function screenSequence(w,h,wake,{outer=false}={}){
     else if(plan)nextAfter(220,epoch);
   }
   function clear(){epoch++;stopNext();removeVideo(video);video=null;plan=null;source=null;blend=null;complete=null;}
-  return {texture,paint,show,pause,clear};
+  return {texture,paint,show,pause,clear,start(){const play=kickoff;kickoff=null;play?.();}};
 }
