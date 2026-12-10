@@ -214,7 +214,7 @@ export function screenSequence(w,h,wake,{outer=false}={}){
       });
       return true;
     }
-    const old=video;video=null;setFrame(first,{quarter:key==='tent'});removeVideo(old);
+    const old=video;video=null;setFrame(first,{quarter:key==='tent',immediate:key==='coverIntro'});removeVideo(old);
     if(plan){for(const s of sequence){if(!s.video)image(s.path).catch(()=>{});}
       // Intro should be visible only once each time the visitor selects a scene.
       queue(initialDelay??(key==='coverIntro'?3000:key==='open'?800:key==='tent'?550:370));

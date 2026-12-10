@@ -6,7 +6,7 @@ export function mountDuo(host) {
   let renderer;
   try {renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});} catch{return null;}
   const canvas=renderer.domElement,scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,35);
-  camera.position.set(0,0,8);renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;
+  camera.position.set(0,0,8);camera.updateMatrixWorld(true);renderer.setClearColor(0,0);renderer.outputColorSpace=T.SRGBColorSpace;
   canvas.className='duo-canvas';canvas.setAttribute('aria-hidden','true');host.append(canvas);
   scene.add(new T.HemisphereLight(0xfffbf3,0x8a847d,2.05));
   for(const [x,y,z,c,p] of [[-4,5,7,0xfff1df,3.0],[5,2,-6,0xf1f5ff,3.2],[3,-4,5,0xd9dced,1.25]]){
@@ -15,6 +15,7 @@ export function mountDuo(host) {
   const pose=new T.Group(), shift=new T.Group();scene.add(pose);pose.add(shift);
   const pivot=new T.Group();pivot.position.z=-.0026;shift.add(pivot);
   const inside=new T.MeshBasicMaterial({toneMapped:false,side:T.DoubleSide}),outside=new T.MeshBasicMaterial({toneMapped:false});
+  let firstDraw=null;
   let loaded=false,disabled=false,current='',token=0,raf=0,fold=0,yaw=Math.PI,roll=.045,pitch=-.055,offsetX=0,change=null,focused=false;
   let touchId=null,aimX=0,aimY=0,dragX=0,dragY=0,last=0,bodyIdleYaw=0,bodyIdlePitch=0,bodyIdleRoll=0,idleSince=performance.now(),visible=true,userPaused=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hostStage=host.closest('.stage'), visual=host.closest('.visual');
@@ -104,9 +105,10 @@ export function mountDuo(host) {
       fold=T.MathUtils.lerp(change.before,change.after,e);
       yaw=change.opening
         ? change.yawAfter+fold*.5+.38*(fold/Math.PI)**2+change.coverYawOffset*(1-e)**3
-        : T.MathUtils.lerp(change.yawBefore,change.yawAfter,e);
+        : T.MathUtils.lerp(change.yawBefore,change.yawAfter,e)-(closing?1.16*Math.sin(Math.PI*e):0);
       roll=T.MathUtils.lerp(change.rollBefore,change.rollAfter,e);pitch=T.MathUtils.lerp(change.pitchBefore,change.pitchAfter,e);
       offsetX=T.MathUtils.lerp(change.xBefore,change.xAfter,e);
+      if(closing&&e>=.55&&change.swap){const swap=change.swap;change.swap=null;swap();}
       if(q===1){const next=change.next;change=null;idleSince=now;next?.();}
     }
     dragX=damp(dragX,quiet?0:aimX,dt,10);dragY=damp(dragY,quiet?0:aimY,dt,10);
@@ -132,9 +134,14 @@ export function mountDuo(host) {
     bodyIdlePitch=damp(bodyIdlePitch,idle?Math.sin(drift*.72+.5)*(tent?.026:.049):0,dt,3.4);
     bodyIdleRoll=damp(bodyIdleRoll,idle?Math.sin(drift*.68+.8)*.010:0,dt,3.4);
     pose.rotation.set(pitch+bodyIdlePitch+dragY*(tent?.075:.18),yaw+bodyIdleYaw+dragX*(tent?.13:.26),roll+bodyIdleRoll+dragX*(tent?.012:.027),'YXZ');
-    fitPose(cap()*(1-.13*tentAmount));
+    // While the cover is held shut, keep the physical perspective identical
+    // across widths. Change zoom, rather than the model-to-camera distance.
+    const coverHold=change?.opening?1-e:0, zoom=1+(cap()/29-1)*coverHold;
+    if(Math.abs(camera.zoom-zoom)>.000001){camera.zoom=zoom;camera.updateProjectionMatrix();}
+    fitPose(cap()*(1-.13*tentAmount)/camera.zoom);
     const playInner=screenInner.paint(now),playOuter=screenOuter.paint(now);
     renderer.render(scene,camera);
+    if(firstDraw?.id===token){const notify=firstDraw.resolve;firstDraw=null;notify(true);}
     if(!quiet||playInner||playOuter||change)render();
   }
   function dimensions(){
@@ -162,23 +169,26 @@ export function mountDuo(host) {
     userPaused=x;screenInner.pause(noMotion());screenOuter.pause(noMotion());if(noMotion())neutral();render();
   }
   reduce.addEventListener('change',()=>setPause(userPaused));
-  function clear(){token++;screenInner.clear();screenOuter.clear();change=null;current='';canvas.classList.remove('ready');}
+  function cancelFirstDraw(){if(firstDraw){firstDraw.resolve(false);firstDraw=null;}}
+  function clear(){token++;cancelFirstDraw();screenInner.clear();screenOuter.clear();change=null;current='';canvas.classList.remove('ready');}
   canvas.addEventListener('webglcontextlost',()=>{clear();disabled=true;observer.disconnect();watching.disconnect();host.dispatchEvent(new Event('duofallback'));});
   return {
     preload(){},
     clear,setPause,
     async show(key,url,_direction,animate,onComplete){
       if(disabled)return false;
-      const id=++token;
+      const id=++token;cancelFirstDraw();
       try{await model;}catch{return false;}
       if(id!==token||disabled)return false;
       const first=!current,fromTent=current==='tent'&&key==='open'&&!noMotion();
       const tent=key==='tent';
       const done=()=>{if(id===token&&!disabled)onComplete?.();};
+      let preCover=null;
+      const coverURL='/assets/duo/native-190/cover.webp';
       const present=async(opening)=>{
         // Hold the last actual frame until the replacement capture is ready.
         const a=screenInner.show(tent?'idle':key,tent?'/assets/duo/native-190/spread.webp':url,opening?5180:undefined,tent?null:done,opening);
-        const b=screenOuter.show(tent?'tent':opening?'coverIntro':'idle',tent?url:'/assets/duo/native-190/cover.webp',undefined,tent?done:null,opening);
+        const b=opening&&preCover?preCover:screenOuter.show(tent?'tent':opening?'coverIntro':'idle',tent?url:coverURL,undefined,tent?done:null,opening);
         if(!(await Promise.all([a,b])).every(Boolean)||id!==token||disabled)return false;
         const out=tent?-.37:Math.PI;
         const before=opening?Math.PI-.023:fold, from=opening?2*Math.PI-.25:yaw;
@@ -186,9 +196,9 @@ export function mountDuo(host) {
         if(opening){fold=before;yaw=from;roll=.04;pitch=-.055;offsetX=0;}
         current=key;idleSince=performance.now();
         change={opening,coverYawOffset,before,after:tent?2.19:0,yawBefore:from,yawAfter:opening?out:adjust(from,out),rollBefore:roll,rollAfter:tent?-Math.PI/2:.045,pitchBefore:pitch,pitchAfter:tent?-.475:-.055,xBefore:offsetX,xAfter:0,start:opening?Infinity:performance.now(),duration:opening?1050:(animate&&!first?560:1)};
+        const painted=new Promise(resolve=>{firstDraw={id,resolve};});
         dimensions();render();
-        await new Promise(resolve=>requestAnimationFrame(resolve));
-        if(id!==token||disabled)return false;
+        if(!await painted||id!==token||disabled)return false;
         canvas.classList.add('ready');
         if(opening&&change?.opening){change.start=performance.now()+4100;screenInner.start();screenOuter.start();render();}
         return true;
@@ -197,7 +207,7 @@ export function mountDuo(host) {
         // Preserve the final tent frame while the hinge closes; the native
         // portrait cover and recorded swipe play only after the device closes.
         current=key;
-        change={closing:true,before:fold,after:Math.PI-.023,yawBefore:yaw,yawAfter:adjust(yaw,2*Math.PI-.25),rollBefore:roll,rollAfter:.04,pitchBefore:pitch,pitchAfter:-.055,xBefore:offsetX,xAfter:0,start:performance.now(),duration:690,next:()=>{if(id===token&&!disabled)void present(!noMotion());}};
+        change={closing:true,before:fold,after:Math.PI-.023,yawBefore:yaw,yawAfter:adjust(yaw,2*Math.PI-.25),rollBefore:roll,rollAfter:.04,pitchBefore:pitch,pitchAfter:-.055,xBefore:offsetX,xAfter:0,start:performance.now(),duration:690,swap:()=>{if(id===token&&!noMotion())preCover=screenOuter.show('coverIntro',coverURL,undefined,null,true);},next:()=>{if(id===token&&!disabled)void present(!noMotion());}};
         render();return true;
       }
       return present(first&&key==='open'&&!noMotion());

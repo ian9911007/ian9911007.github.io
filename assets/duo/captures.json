@@ -112,6 +112,10 @@
     },
     "native-190/style.webp": {
       "sha256": "4d2eead5a6376e05719377e188628b7c6cd7f5f7fc2faf624def3505bc675ddc"
+    },
+    "cover-first-pose.webp": {
+      "sha256": "314d997182b2ad3e9e6e71f847bf2ee16edfee33b16c808e0b62641e616e3d2a",
+      "kind": "transparent render of the actual first painted 3D frame with the verified 190 cover"
     }
   },
   "superseded_ui_hashes": [
