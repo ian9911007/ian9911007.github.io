@@ -1,0 +1,47 @@
+[
+  {
+    "capture": "07-outer-landscape.png",
+    "source_sha256": "c8f409570d5333ff8922018dc98eb2567dfe3d623d54ef69cfadf683b0530dd3",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "outer.webp",
+    "fallback": "framed-outer.webp",
+    "frame": "Apple official Night Sky Outer Closed Landscape"
+  },
+  {
+    "capture": "02-log.png",
+    "source_sha256": "8351581a69508980ff1b845971539e0b2db8195b342e62d5bb73db0aa057b27a",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "log.webp",
+    "fallback": "framed-log.webp",
+    "frame": "Apple official Night Sky Inner Open Portrait"
+  },
+  {
+    "capture": "03-custom.png",
+    "source_sha256": "33b935d1b6cb60b75499f781688c38ffb1aa4e7bc83b43cc52cee259174cc6b6",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "custom.webp",
+    "fallback": "framed-custom.webp",
+    "frame": "Apple official Night Sky Inner Open Portrait"
+  },
+  {
+    "capture": "04-hue-hue.png",
+    "source_sha256": "904f07deb341002e5de7a77c21e90fdc8c0579cfb612386a778d105c6aabb167",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "hue.webp",
+    "fallback": "framed-hue.webp",
+    "frame": "Apple official Night Sky Inner Open Portrait"
+  },
+  {
+    "capture": "08-inner-landscape-parade.png",
+    "source_sha256": "74ef48942238068087735049fe9f64843dbc6f9abaca33240cd6709360aee925",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "monitor.webp",
+    "fallback": "framed-monitor.webp",
+    "frame": "Apple official Night Sky Inner Open Landscape"
+  }
+]

@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/gltf/loaders/GLTFLoader.js';
-import {screenSequence} from './screen-sequence.mjs';
+import {screenSequence} from './screen-sequence.mjs?v=20261223c';
 
 export function mountDuo(host) {
   let renderer;
@@ -118,7 +118,7 @@ export function mountDuo(host) {
     pivot.rotation.y=-fold;updateCrease();
     // Let the prior inner artwork finish exiting; darken only once the device
     // has rotated toward its tent pose. Restore the ready art before unfolding.
-    const tent=current==='tent', innerOff=closing||tent&&(!change||q>=.67);
+    const tent=current==='tent', innerOff=current==='grade-outer'||closing||tent&&(!change||q>=.67);
     const tentAmount=closing?1-e:tent?1:0;
     const displayMap=innerOff?null:screenInner.texture;
     if(inside.map!==displayMap){
@@ -138,7 +138,7 @@ export function mountDuo(host) {
     // across widths. Change zoom, rather than the model-to-camera distance.
     const coverHold=change?.opening?1-e:0, zoom=1+(cap()/29-1)*coverHold;
     if(Math.abs(camera.zoom-zoom)>.000001){camera.zoom=zoom;camera.updateProjectionMatrix();}
-    fitPose(cap()*(1-.13*tentAmount)/camera.zoom);
+    fitPose(cap()*(current==='grade-outer'?1.35:current.startsWith('grade-')?1.18:1)*(1-.13*tentAmount)/camera.zoom);
     const playInner=screenInner.paint(now),playOuter=screenOuter.paint(now);
     renderer.render(scene,camera);
     if(firstDraw?.id===token){const notify=firstDraw.resolve;firstDraw=null;notify(true);}
@@ -175,6 +175,24 @@ export function mountDuo(host) {
   return {
     preload(){},
     clear,setPause,
+    async showGrade(poseName,url,animate){
+      if(disabled)return false;
+      const id=++token;cancelFirstDraw();
+      try{await model;}catch{return false;}
+      if(id!==token||disabled)return false;
+      const first=!current,outer=poseName==='outer',half=poseName==='half';
+      const frame=outer?screenOuter:screenInner;
+      if(!await frame.showStill(url,outer||half)||id!==token)return false;
+      const angle=outer?Math.PI-.023:half?1.08:0;
+      const turn=outer?2*Math.PI-.25:half?Math.PI+.48:Math.PI;
+      current='grade-'+poseName;idleSince=performance.now();
+      if(first){fold=angle;yaw=turn;roll=outer?-Math.PI/2:half?Math.PI/2:.045;pitch=half?-.12:-.055;}
+      change={before:fold,after:angle,yawBefore:yaw,yawAfter:adjust(yaw,turn),rollBefore:roll,rollAfter:outer?-Math.PI/2:half?Math.PI/2:.045,pitchBefore:pitch,pitchAfter:half?-.12:-.055,xBefore:offsetX,xAfter:0,start:performance.now(),duration:animate&&!first?1100:1};
+      const painted=new Promise(resolve=>{firstDraw={id,resolve};});
+      dimensions();render();
+      if(!await painted||id!==token||disabled)return false;
+      canvas.classList.add('ready');return true;
+    },
     async show(key,url,_direction,animate,onComplete){
       if(disabled)return false;
       const id=++token;cancelFirstDraw();

@@ -153,3 +153,58 @@ body>footer:has(.footerlinks){background:transparent;border-top:0}
 
 /* Genuine wide app screenshots within the existing collection gallery. */
 .wide-app-art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 16px 35px #28243530}
+
+/* Product selection has its own row; feature controls only belong to that app. */
+.showcase[data-catalog=all] .stage-controls{display:grid;grid-template-columns:1fr;justify-items:start;gap:20px}
+.app-switch{display:flex;align-items:center;justify-content:center;justify-self:center;gap:20px}
+.stage-controls .app-choice{display:grid;justify-items:center;gap:6px;min-width:100px;padding:9px 12px 8px;border-radius:18px;background:transparent;border:1px solid transparent;font-size:.76rem;line-height:1.25;font-weight:650;opacity:.6}
+.stage-controls .app-choice img{width:54px;height:54px;object-fit:cover;border-radius:13px;box-shadow:0 5px 15px #0b0c1429}
+.stage-controls .app-choice[aria-pressed=true]{opacity:1;background:color-mix(in srgb,var(--gallery-paper) 36%,transparent);border-color:var(--gallery-edge)}
+.stage-controls .app-choice:hover{opacity:1}
+.stage-note{font-size:.72rem;color:var(--muted);text-align:center;justify-self:center;margin:-8px 0 0}
+.showcase .works{--join-height:clamp(44px,8vw,100px);padding-bottom:clamp(35px,6vw,76px)}
+.showcase .works h2{font-size:clamp(1.12rem,2vw,1.55rem);font-weight:650;letter-spacing:.025em;margin:0 0 15px;line-height:1.2}
+.showcase .works h2 span{display:inline-block;margin-inline-start:.8em;font-size:.58em;letter-spacing:.16em;opacity:.64;font-weight:700}
+.showcase .works .section-heading{margin-bottom:17px}
+.showcase .works .app-card{min-height:100px;padding:clamp(14px,2vw,24px)}
+
+/* Grade Weft is a distinct visual system, not an extra album scene. */
+:root[data-showcase-theme=grade]{color-scheme:dark;--showcase-floor:#141418;background:#141418;color:#f2f4f8}
+body.showcase[data-app=grade-weft]{
+  --bg:#1b1c26;--haze:#263d44;--orbit:#a5bad52a;--wash:#60537f;--dark:#16171e;
+  --muted:#b8c5d0;--black:#ebf5f7;--gallery-paper:#1d1e27;--gallery-ink:#ebf0f7;
+  --gallery-edge:#a1b4d42e;--button-ink:#d6f7ed;--button-top:#30463f;--button-bottom:#3b3652;
+  font-family:system-ui,-apple-system,"PingFang TC",sans-serif;color:#eff3f8;
+}
+.showcase[data-app=grade-weft] .stage h1{font-family:system-ui,-apple-system,"PingFang TC",sans-serif;font-weight:740;letter-spacing:-.062em;line-height:.99;font-size:clamp(3rem,6.5vw,7.1rem);color:#f2f4f8}
+.showcase[data-app=grade-weft] .stage:before{background:radial-gradient(ellipse at 81% 27%,#485e735b,transparent 48%),radial-gradient(ellipse at 56% 72%,#65508042,transparent 55%),radial-gradient(ellipse at 90% 72%,#3d9b8534,transparent 43%);opacity:1}
+.showcase[data-app=grade-weft] .stage:after{opacity:.055}
+.showcase[data-app=grade-weft] .atmosphere:before{background:radial-gradient(ellipse at 65% 48%,#9b9adb27,transparent 39%),radial-gradient(circle at 86% 29%,#6ee8cf22,transparent 30%)}
+.showcase[data-app=grade-weft] .atmosphere i{background:#a5e8dd;box-shadow:0 0 9px 3px #77cec43a}
+.showcase[data-app=grade-weft] .orbit{border-color:#9db9da30}
+.showcase[data-app=grade-weft] .mast,.showcase[data-app=grade-weft]>footer{color:#dbe5ed}
+.showcase[data-app=grade-weft] .pill{background:linear-gradient(125deg,#b6e6dd,#bbade9);border:1px solid #bcece544;color:#172327}
+.showcase[data-app=grade-weft] .steps button{background:#272a37;color:#c8d6de;border-color:#9db7d222}
+.showcase[data-app=grade-weft] .steps button[aria-pressed=true],.showcase[data-app=grade-weft] .steps button:hover{background:linear-gradient(125deg,#b6e6dd,#bbade9);color:#172327;border-color:#c3ded0}
+.showcase[data-app=grade-weft] .app-choice{color:#bdc7d4}
+.showcase[data-app=grade-weft] .app-choice[aria-pressed=true]{background:linear-gradient(140deg,#344841,#39344f);border-color:#9db7d24a;color:#e7f4f2}
+.showcase[data-app=grade-weft] .works .app-card{background:linear-gradient(145deg,#252833,#20212a);border-color:#a1b4d42e;box-shadow:0 9px 25px #09091428;color:#e3e8ef}
+.showcase[data-app=grade-weft] .works .app-card>a{border-color:#a1b4d44a}
+.showcase[data-app=grade-weft] .works .app-card>a:hover{background:#b6e6dd;color:#172327}
+.showcase[data-app=grade-weft] .wide-app-art img{max-height:min(100%,510px);box-shadow:none;border-radius:0;filter:drop-shadow(0 20px 30px #0006)}
+.showcase[data-app=grade-weft] .device-art{height:100%;width:100%;min-height:0}
+.showcase[data-app=grade-weft] a:focus-visible,.showcase[data-app=grade-weft] button:focus-visible{outline-color:#b6e6dd}
+@media(max-width:760px){
+  .showcase[data-catalog=all] .stage-controls{gap:15px}
+  .stage-controls .app-choice img{width:48px;height:48px}
+  .showcase[data-app=grade-weft] .stage h1{font-size:clamp(2.8rem,12vw,4.5rem)}
+  .showcase[data-app=grade-weft] .wide-app-art img{max-height:100%}
+}
+
+.showcase[data-catalog=all] .stage{padding-bottom:clamp(24px,4vh,52px);min-height:calc(100svh - 76px - 82px)}
+.showcase[data-catalog=all] .stage-controls{gap:clamp(16px,3vh,28px)}
+.showcase[data-catalog=all] footer{background:var(--bg);background:linear-gradient(180deg,var(--bg),var(--showcase-floor));transition:background-color .68s;color:var(--gallery-ink)}
+.showcase[data-catalog=all] #apps{scroll-margin-top:12px}
+@media(max-width:760px){.showcase[data-catalog=all] .stage{min-height:0;padding-bottom:24px}}
+.showcase[data-app=grade-weft] .wide-app-art{position:absolute;inset:0;max-width:100%;width:100%;height:100%;overflow:visible}
+.showcase[data-app=grade-weft] .wide-app-art img{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}

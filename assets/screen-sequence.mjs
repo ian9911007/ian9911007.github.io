@@ -221,6 +221,13 @@ export function screenSequence(w,h,wake,{outer=false}={}){
     }
     return true;
   }
+  async function showStill(photo,rotate=false){
+    const id=++epoch;stopNext();shownKey='grade';plan=null;complete=null;
+    const im=await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=photo;}).catch(()=>null);
+    if(!im||id!==epoch)return false;
+    const old=video;video=null;setFrame(im,{quarter:rotate,immediate:true});removeVideo(old);
+    return true;
+  }
   function pause(on){
     paused=on;stopNext();
     if(on)video?.pause();
@@ -228,5 +235,5 @@ export function screenSequence(w,h,wake,{outer=false}={}){
     else if(plan)nextAfter(220,epoch);
   }
   function clear(){epoch++;stopNext();removeVideo(video);video=null;plan=null;source=null;blend=null;complete=null;}
-  return {texture,paint,show,pause,clear,start(){const play=kickoff;kickoff=null;play?.();}};
+  return {texture,paint,show,showStill,pause,clear,start(){const play=kickoff;kickoff=null;play?.();}};
 }

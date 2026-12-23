@@ -20,3 +20,20 @@ body.grade-weft{background:#f0efe9;color:#272b35}
 .grade-weft .button:hover{background:#f6f8f5;color:#243d35}
 .grade-weft .document{max-width:900px}
 @media(max-width:760px){.grade-weft main{padding-inline:14px}.grade-weft .gw-hero,.grade-weft .gw-second,.grade-weft .gw-grid{grid-template-columns:1fr}.grade-weft .gw-hero{padding:24px}.grade-weft .gw-section{margin-top:34px}.grade-weft .gw-card{padding:22px}}
+
+/* Product, support and privacy share the Grade Weft visual identity. */
+body.grade-weft{color-scheme:dark;background:#141418;color:#edf1f5;--paper:#141418;--muted:#b8c5d0;--black:#e0f4ef;--gallery-ink:#dce6ed;--gallery-paper:#1c1d25;--button-ink:#172327}
+.grade-weft>nav{background:#1b1c26;border-color:#a1b4d42e;color:#dce6ed}
+.grade-weft .gw-hero{background:radial-gradient(at 85% 10%,#34514d6b,transparent 40%),radial-gradient(at 14% 85%,#51416b74,transparent 48%),#232530;border:1px solid #a1b4d42e}
+.grade-weft .gw-brand{color:#c5e5df}
+.grade-weft .gw-card,.grade-weft .document{background:#22242e;border-color:#a1b4d42e;color:#edf1f5;box-shadow:none}
+.grade-weft .document h1,.grade-weft .document h2{font-family:system-ui,-apple-system,sans-serif}
+.grade-weft .document .breadcrumb,.grade-weft .status,.grade-weft figcaption{color:#b3c7d1}
+.grade-weft .document .section{border-top-color:#a1b4d42e}
+.grade-weft .button{color:#172327;background:linear-gradient(125deg,#b6e6dd,#bbade9);border-color:#c3ded0}
+.grade-weft .button:hover{color:#172327;background:#d4f1eb}
+.grade-weft .gw-shot img{max-height:520px;object-fit:contain;box-shadow:none;filter:drop-shadow(0 16px 25px #0005)}
+.grade-weft a:focus-visible{outline-color:#b6e6dd}
+.grade-weft>footer{color:#b8c5d0}
+
+html:has(body.grade-weft){color-scheme:dark;background:#141418}

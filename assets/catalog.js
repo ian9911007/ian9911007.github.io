@@ -19,6 +19,10 @@ window.APP_CATALOG = [{
   icon:'/assets/grade-weft/icon.png', href:'/apps/grade-weft/',
   support:'/apps/grade-weft/support/', privacy:'/apps/grade-weft/privacy/',
   scenes:[
-    {label:'Grade Weft', title:['Color,','within reach.'], description:'A dedicated touch controller for DaVinci Resolve. App Store release pending.', theme:'twilight', image:'/assets/grade-weft/curves.webp', artwork:'wide'},
+    {label:'Color Wheels', title:['Color,','within reach.'], description:'Direct, tactile color-wheel control from the outer display. Grade Weft is in TestFlight; public release pending.', theme:'grade', image:'/assets/grade-weft/framed-outer.webp', artwork:'wide', gradePose:'outer', gradeTexture:'/assets/grade-weft/outer.webp'},
+    {label:'LOG', title:['Light.','Under control.'], description:'Shape shadows, midtones and highlights independently with LOG color wheels.', theme:'grade', image:'/assets/grade-weft/framed-log.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/log.webp'},
+    {label:'Curves', title:['Every curve.','Every detail.'], description:'Fine-tune your grade with editable YRGB curves and precise control points.', theme:'grade', image:'/assets/grade-weft/framed-custom.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/custom.webp'},
+    {label:'Color Curves', title:['Shape the','spectrum.'], description:'Target individual color ranges with hue, saturation and luminance curves.', theme:'grade', image:'/assets/grade-weft/framed-hue.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/hue.webp'},
+    {label:'Scopes', title:['See the signal.','See the difference.'], description:'Open the inner display for live monitoring and RGB parade on supported configurations.', theme:'grade', image:'/assets/grade-weft/framed-monitor.webp', artwork:'wide', gradePose:'monitor', gradeTexture:'/assets/grade-weft/monitor.webp'},
   ]
 }];
