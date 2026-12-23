@@ -150,3 +150,6 @@ body>footer:has(.footerlinks){background:transparent;border-top:0}
 @media(prefers-reduced-motion:reduce){
   .device-art.photo-capture.is-cover,.device-art.is-cover+.duo-stage .duo-canvas{transition:none}
 }
+
+/* Genuine wide app screenshots within the existing collection gallery. */
+.wide-app-art img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:12px;box-shadow:0 16px 35px #28243530}

@@ -10,14 +10,14 @@
       const card=e('article','','app-card'), icon=e('img'), content=e('div'), link=e('a','↗');
       Object.assign(icon,{src:app.icon,alt:'',width:84,height:84,loading:'lazy'});
       content.append(e('h3',app.name),e('p',app.summary));
-      link.href=app.href;link.setAttribute('aria-label','認識'+app.name);
+      link.href=app.href;link.setAttribute('aria-label',app.id==='grade-weft'?'Explore Grade Weft':'認識'+app.name);
       card.append(icon,content,link);return card;
     });
     list.replaceChildren(...cards);
   }
   const support = doc.querySelector('[data-support-list]');
   if (support && catalog.length) support.replaceChildren(...catalog.map(app=>{
-    const item=e('section','','section'), name=e('h2',app.name), guide=e('a','使用說明與聯絡','button'), policy=e('a','隱私權政策 →');
+    const item=e('section','','section'), name=e('h2',app.name), guide=e('a',app.id==='grade-weft'?'Support & contact':'使用說明與聯絡','button'), policy=e('a',app.id==='grade-weft'?'Privacy policy →':'隱私權政策 →');
     guide.href=app.support;policy.href=app.privacy;item.append(name,guide,policy);return item;
   }));
   if (!stage) return;
@@ -29,7 +29,7 @@
   const chromeTint=doc.querySelector('meta[name=theme-color]');
   const artMount=nodes.visual.querySelector('.art-mount');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let duo=null,sceneRun=0,sceneFinished=false,landing=true;
+  let duo=null,sceneRun=0,sceneFinished=false,landing=true,staticTimer=null;
   const atmosphere=e('div','','atmosphere');
   atmosphere.setAttribute('aria-hidden','true');
   for(let n=0;n<16;n++){
@@ -46,8 +46,9 @@
   artMount.append(duoHost);
   let current=0;
   function renderDuo(scene,direction=1,animate=false){
+    clearTimeout(staticTimer);
     duoHost.hidden=!scene.capture;
-    if(!scene.capture){duo?.clear();duoHost.classList.remove('has-webgl');return;}
+    if(!scene.capture){duo?.clear();duoHost.classList.remove('has-webgl');const id=sceneRun;staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},6000);return;}
     if(!duo||(landing&&scene.capture==='open'&&reduced.matches))return;
     const id=++sceneRun;
     duo.show(scene.capture,scene.image,direction,animate,()=>{
@@ -66,7 +67,7 @@
     renderDuo(scenes[current]);
   }).catch(()=>{});
   function still(s){
-    const object=e('div','','device-art '+(s.capture ? 'photo-capture is-'+s.capture : 'app-icon-art'));
+    const object=e('div','','device-art '+(s.capture ? 'photo-capture is-'+s.capture : (s.artwork==='wide' ? 'wide-app-art' : 'app-icon-art')));
     const img=e('img');img.src=s.image||s.app.icon;img.alt='';img.draggable=false;
     object.append(img);return object;
   }

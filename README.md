@@ -34,3 +34,7 @@ Chapters advance only after their video ends or the final frame of their animati
 5. Use an outer-display Duo simulator recording. Its built-in fan stays in the lower-right camera corner and it turns pages entirely within the App. The inactive inner panels are black in the 3D model. The local capture fixture supplies the required hinge/orientation input; it does not alter product rendering.
 
 The website preserves the licensed hardware model and soft, continuous gradients. The media manifest pins current release provenance; older captures and generated menu overlays are not served. The public site is Ian Chen’s personal portfolio. It includes attributed independent 3D work and simulator captures; no source recordings or prior drafts are published.
+
+### Grade Weft
+
+The product and its independent support and privacy pages are at `/apps/grade-weft/`. The website publishes the companion Bridge download and clearly labels the App Store release as pending; do not add an App Store link until the public listing is verified. The two curve images are authentic Duo pre-release interface captures from the documented Grade Weft Store v1 build 473 master set (hero.png and 8.png), resized to WebP for the site. Their captions explicitly identify the capture provenance; they do not depict the standard iPhone or iPad layout. The approved mobile icon was taken from the Grade Weft branding export. Only these public derivatives are copied to the site; the source video, application source and credentials remain outside this repository.

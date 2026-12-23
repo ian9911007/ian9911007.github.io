@@ -1,0 +1,22 @@
+body.grade-weft{background:#f0efe9;color:#272b35}
+.grade-weft main{max-width:1160px;margin:auto;padding:clamp(22px,5vw,64px) 24px 56px}
+.grade-weft .gw-hero{display:grid;grid-template-columns:1fr 1.2fr;align-items:center;gap:clamp(24px,5vw,64px);background:radial-gradient(at 90% 0%,#c9e7d9 0%,transparent 35%),radial-gradient(at 7% 90%,#e8d6ee 0%,transparent 45%),#f7f5f0;padding:clamp(24px,5vw,64px);border-radius:28px;border:1px solid #d4d7d2}
+.grade-weft h1,.grade-weft h2,.grade-weft h3{font-family:system-ui,-apple-system,sans-serif;letter-spacing:-.055em;line-height:1.12}
+.grade-weft h1{font-size:clamp(3rem,7vw,6rem);margin:12px 0 20px}
+.grade-weft h2{font-size:clamp(2rem,4vw,3rem);margin:0 0 22px}
+.grade-weft h3{font-size:1.35rem;margin:0 0 10px}
+.grade-weft .gw-brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.grade-weft .gw-brand img{border-radius:22%;width:48px;height:48px}
+.grade-weft .status{font-size:.87rem;font-weight:600;color:#40514f}
+.grade-weft .gw-shot{margin:0}
+.grade-weft .gw-shot img{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 20px 50px #31334026}
+.grade-weft figcaption{font-size:.75rem;color:#515565;margin-top:12px;line-height:1.4}
+.grade-weft .gw-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grade-weft .gw-card{border:1px solid #d0d3cc;padding:26px;border-radius:20px;background:#faf9f4}
+.grade-weft .gw-section{margin:52px 0 0}
+.grade-weft .gw-second{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:36px}
+.grade-weft .gw-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.grade-weft .button{--button-top:#d4e8df;--button-ink:#243d35;color:#243d35;background:linear-gradient(135deg,#dae7f5,#d3eddf);border:1px solid #92aaa6}
+.grade-weft .button:hover{background:#f6f8f5;color:#243d35}
+.grade-weft .document{max-width:900px}
+@media(max-width:760px){.grade-weft main{padding-inline:14px}.grade-weft .gw-hero,.grade-weft .gw-second,.grade-weft .gw-grid{grid-template-columns:1fr}.grade-weft .gw-hero{padding:24px}.grade-weft .gw-section{margin-top:34px}.grade-weft .gw-card{padding:22px}}
