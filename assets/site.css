@@ -216,3 +216,23 @@ body.showcase[data-app=grade-weft]{
 :root[lang=zh-Hans] .showcase[data-app=nostalgia-album] h1{font-family:"Songti SC","Noto Serif SC",serif}
 :root[lang]:not([lang=en]) .showcase[data-app=grade-weft] .stage h1{font-size:clamp(2.4rem,5.7vw,5.8rem);line-height:1.14}
 @media(max-width:760px){.language-picker{max-width:88px;padding:5px 3px;font-size:.72rem}.mast .brand span,body .brand span{display:none}.links{gap:9px}.mast .brand,body .brand{font-size:.94rem}.showcase[data-app=grade-weft] .stage h1{font-size:clamp(2.4rem,10vw,4.4rem)}}
+
+/* Reserve one shared stage geometry across both apps and every localised scene.
+   Font, paper and color remain app-specific; nothing relocates when switching. */
+.showcase[data-catalog=all] .stage h1{min-block-size:var(--title-height,0px)}
+.showcase[data-catalog=all] .lead{min-block-size:var(--lead-height,0px)}
+.showcase[data-catalog=all] .stage-note.is-reserved{visibility:hidden}
+.showcase[data-catalog=all] .steps{width:min(100%,850px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.showcase[data-catalog=all] .steps button{height:48px;min-width:0;line-height:1.18;padding-inline:5px;overflow-wrap:anywhere}
+.showcase[data-catalog=all] .stage-controls{justify-items:stretch}
+.showcase[data-catalog=all] .stage-copy{align-self:center}
+@media(max-width:520px){
+  .showcase[data-catalog=all] .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .showcase[data-catalog=all] .steps button{height:44px;font-size:.82rem}
+}
+
+.showcase[data-catalog=all][data-app=nostalgia-album] .stage[style*="--album-title-size"] h1{font-size:var(--album-title-size)}
+.showcase[data-catalog=all][data-app=grade-weft] .stage[style*="--grade-title-size"] h1{font-size:var(--grade-title-size)}
+
+/* Give the constant-size 3D rig its full visual viewport without zooming. */
+.showcase .art-mount{height:100%}
