@@ -57,5 +57,15 @@
     "device": "physical iPhone Duo",
     "app_version": "1.0 (480)",
     "screen": "hue-lum.webp"
+  },
+  {
+    "capture": "13-scopes-quad-green.png",
+    "source_sha256": "9f4f3e793d30fa76555c31ff4b32464426e848f7d634b4209b2c02a64e04159a",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (481)",
+    "scope_mode": "simultaneous RGB parade, waveform, vectorscope, histogram; native verified green status",
+    "screen": "scopes-quad.webp",
+    "fallback": "framed-scopes-quad.webp",
+    "frame": "Apple official Night Sky Inner Open Landscape"
   }
 ]

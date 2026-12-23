@@ -23,7 +23,7 @@ window.APP_CATALOG = [{
     {label:'LOG', title:['Light.','Under control.'], description:'Shape shadows, midtones and highlights independently with LOG color wheels.', theme:'grade', image:'/assets/grade-weft/framed-log.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/log.webp'},
     {label:'Curves', title:['Every curve.','Every detail.'], description:'Fine-tune your grade with editable YRGB curves and precise control points.', theme:'grade', image:'/assets/grade-weft/framed-custom.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/custom.webp'},
     {label:'Color Curves', title:['Shape the','spectrum.'], description:'Target individual color ranges with hue, saturation and luminance curves.', theme:'grade', image:'/assets/grade-weft/framed-hue.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/hue.webp', gradeTextures:['/assets/grade-weft/hue.webp','/assets/grade-weft/hue-sat.webp','/assets/grade-weft/hue-lum.webp']},
-    {label:'Scopes', title:['See the signal.','See the difference.'], description:'Open the inner display for live monitoring and RGB parade on supported configurations.', theme:'grade', image:'/assets/grade-weft/framed-monitor.webp', artwork:'wide', gradePose:'monitor', gradeTexture:'/assets/grade-weft/monitor.webp'},
+    {label:'Scopes', title:['See the signal.','See the difference.'], description:'Open the inner display for simultaneous RGB parade, waveform, vectorscope and histogram on supported configurations.', theme:'grade', image:'/assets/grade-weft/framed-scopes-quad.webp', artwork:'wide', gradePose:'monitor', gradeTexture:'/assets/grade-weft/scopes-quad.webp'},
   ]
 }];
 
