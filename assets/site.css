@@ -236,3 +236,21 @@ body.showcase[data-app=grade-weft]{
 
 /* Give the constant-size 3D rig its full visual viewport without zooming. */
 .showcase .art-mount{height:100%}
+
+/* Editorial album features, paired with the original localized store campaign. */
+.album-features .section-heading{max-width:860px;margin-bottom:clamp(26px,4vw,48px)}
+.album-features .section-heading h2{margin-bottom:18px}
+.album-feature-intro{max-width:65ch;font-size:clamp(1rem,1.45vw,1.2rem);margin:0;color:var(--muted)}
+.album-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,38px);max-width:1360px;margin:auto}
+.album-feature-card{background:#fff9eb;border:1px solid #795b4130;border-radius:20px;overflow:hidden;box-shadow:0 10px 35px #734c2610}
+.album-feature-card img{display:block;width:100%;height:auto;aspect-ratio:1.42;object-fit:contain;background:#eadbc6}
+.album-feature-copy{padding:clamp(18px,2.5vw,32px)}
+.album-feature-copy span{font-size:.78rem;font-weight:750;color:#8a654a;letter-spacing:.11em}
+.album-feature-copy h3{font-family:"Songti TC","Noto Serif TC",serif;font-size:clamp(1.3rem,2.2vw,1.8rem);line-height:1.28;margin:8px 0 10px;letter-spacing:-.025em}
+.album-feature-copy p{margin:0;color:#654d3c}
+.album-feature-actions{justify-content:center;margin-top:36px!important}
+:root[lang=en] .album-feature-copy h3{font-family:Georgia,serif}
+:root[lang=ja] .album-feature-copy h3{font-family:"Hiragino Mincho ProN","Yu Mincho",serif}
+:root[lang=ko] .album-feature-copy h3{font-family:"AppleMyungjo","Noto Serif KR",serif}
+:root[lang=zh-Hans] .album-feature-copy h3{font-family:"Songti SC","Noto Serif SC",serif}
+@media(max-width:760px){.album-feature-grid{grid-template-columns:1fr}.album-feature-copy{padding:20px}.album-feature-actions{margin-top:26px!important}}

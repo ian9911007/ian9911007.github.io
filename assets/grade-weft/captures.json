@@ -43,5 +43,19 @@
     "screen": "monitor.webp",
     "fallback": "framed-monitor.webp",
     "frame": "Apple official Night Sky Inner Open Landscape"
+  },
+  {
+    "capture": "05-hue-sat.png",
+    "source_sha256": "fa0e262dd762e6cea1cdf671081713d4e2b771dfcc8b3c3c2c72c9838d450563",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "hue-sat.webp"
+  },
+  {
+    "capture": "06-hue-lum.png",
+    "source_sha256": "89362f97ee6880b00cc6421dbe1428cb11119c688f9e49300f3baffc45c6dbe2",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (480)",
+    "screen": "hue-lum.webp"
   }
 ]

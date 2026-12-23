@@ -1,0 +1,205 @@
+{
+  "source": "Nostalgia Album approved 2026-12-03 Duo campaign; localized marketing compositions, not new native screenshots or proof of App Store publication.",
+  "assets": [
+    {
+      "asset": "en-US-03.webp",
+      "source": "en-US/03.jpg",
+      "sha256": "473553f67cfaf11756a9d27fd68c0a339856615c0c9e4034ff0fd335a87b0c4b"
+    },
+    {
+      "asset": "en-US-04.webp",
+      "source": "en-US/04.jpg",
+      "sha256": "30f16d0a8d79822e574960f7b0d865c075d373e3bfd84a37c6720777d9f54e98"
+    },
+    {
+      "asset": "en-US-05.webp",
+      "source": "en-US/05.jpg",
+      "sha256": "10beeb55996e92c1a3bb6f1795d2bc5875c46b3bede6f32ffd6643d2e9880de3"
+    },
+    {
+      "asset": "en-US-06.webp",
+      "source": "en-US/06.jpg",
+      "sha256": "ec1a4af9e953f7418da307932cc77082db3aad87cfc11fe63987a5f2fc3237ac"
+    },
+    {
+      "asset": "en-US-07.webp",
+      "source": "en-US/07.jpg",
+      "sha256": "a3e264829cac79db2d71f41ddc7051994a68131c89ade60d09e40a00319a8615"
+    },
+    {
+      "asset": "en-US-08.webp",
+      "source": "en-US/08.jpg",
+      "sha256": "cd8053134c716538b4ebf95e2ff0c52c12fe9af233874a479c6fa1ff43636c39"
+    },
+    {
+      "asset": "en-US-09.webp",
+      "source": "en-US/09.jpg",
+      "sha256": "c588185f009a999144745e8192cb754f8adccf7a9bfee2ecc435289d3a25bd6a"
+    },
+    {
+      "asset": "en-US-10.webp",
+      "source": "en-US/10.jpg",
+      "sha256": "11785a6d1af02ef0aceaafec6a2a087fcc705b01c73f8980443d627ac81acab8"
+    },
+    {
+      "asset": "zh-Hant-03.webp",
+      "source": "zh-Hant/03.jpg",
+      "sha256": "0187122cd219989fd2b665fcc638a17a9fd37081b77368ae96b80a747060893b"
+    },
+    {
+      "asset": "zh-Hant-04.webp",
+      "source": "zh-Hant/04.jpg",
+      "sha256": "41555e1713423bc01a413bb7e8c58e4573e3b346a1ee0fbfeed64370eeecb366"
+    },
+    {
+      "asset": "zh-Hant-05.webp",
+      "source": "zh-Hant/05.jpg",
+      "sha256": "dd7d955c96b7f34a677fdf5cc7d535f311bc412470503a6d88fc5e799473a64f"
+    },
+    {
+      "asset": "zh-Hant-06.webp",
+      "source": "zh-Hant/06.jpg",
+      "sha256": "5f4bf0591a4a70b5b012ac2e4b5cbf7f0d901ccddcb25e7288e2bb44fec3b094"
+    },
+    {
+      "asset": "zh-Hant-07.webp",
+      "source": "zh-Hant/07.jpg",
+      "sha256": "e89799c69c08c6b551a083de0d7af7df9d230688fc849daf1e9f605ec5ea8477"
+    },
+    {
+      "asset": "zh-Hant-08.webp",
+      "source": "zh-Hant/08.jpg",
+      "sha256": "55862511f3263ef34aa89c495800e1314095da0640ef60a6340c89e4cceb6912"
+    },
+    {
+      "asset": "zh-Hant-09.webp",
+      "source": "zh-Hant/09.jpg",
+      "sha256": "7bcbc7f4a370aa0e2ad8e23a32dcb35e61fa152a5c3182e812f22243bdee1ce2"
+    },
+    {
+      "asset": "zh-Hant-10.webp",
+      "source": "zh-Hant/10.jpg",
+      "sha256": "b9ec44e6f76a6d75e4b0af06ea961acb38629b4f170d36f5fbaea17290e39034"
+    },
+    {
+      "asset": "zh-Hans-03.webp",
+      "source": "zh-Hans/03.jpg",
+      "sha256": "7f57ca2a126b3024ade493441c3fd55c0267c47489c8dcb18ff71161f0fca5de"
+    },
+    {
+      "asset": "zh-Hans-04.webp",
+      "source": "zh-Hans/04.jpg",
+      "sha256": "483d43723e2d158c77b50ce8c3b14e1c1dbf54890bf9b483e5068e3032129257"
+    },
+    {
+      "asset": "zh-Hans-05.webp",
+      "source": "zh-Hans/05.jpg",
+      "sha256": "6c8e6757f1acc222e8fb53db15b7338316143677b823115e8f4b0adac25ae722"
+    },
+    {
+      "asset": "zh-Hans-06.webp",
+      "source": "zh-Hans/06.jpg",
+      "sha256": "133cb2e12424fb3ee5aa9ca7d01f77afa4c84b0f436ec9a84d9a3978d1ee0f69"
+    },
+    {
+      "asset": "zh-Hans-07.webp",
+      "source": "zh-Hans/07.jpg",
+      "sha256": "2436060bfb085ed77949dc69b47ef96c023ee4c216484acfb108bcc67f953b07"
+    },
+    {
+      "asset": "zh-Hans-08.webp",
+      "source": "zh-Hans/08.jpg",
+      "sha256": "a0a9711fc6b777bf5ad83ad25e60c994c624ee43b588d79a4e218b795de7e9f8"
+    },
+    {
+      "asset": "zh-Hans-09.webp",
+      "source": "zh-Hans/09.jpg",
+      "sha256": "de1ab0eeaf6e28fb6973b54ac9465501e2ea3e812f2a9c3227cce7a6506bd421"
+    },
+    {
+      "asset": "zh-Hans-10.webp",
+      "source": "zh-Hans/10.jpg",
+      "sha256": "9ea94dce066dca65eee9b0b4a4b6e23919d8d0e4b42478f92603d27f9b462a29"
+    },
+    {
+      "asset": "ja-03.webp",
+      "source": "ja/03.jpg",
+      "sha256": "aefa276b457e87c5babcc7e061256f793fd13abc294eead064b53b88344f586b"
+    },
+    {
+      "asset": "ja-04.webp",
+      "source": "ja/04.jpg",
+      "sha256": "710f657543f3e0bd831e51eee91c205209d4ca639bcf7c8cb691f2e3d1a56085"
+    },
+    {
+      "asset": "ja-05.webp",
+      "source": "ja/05.jpg",
+      "sha256": "5de4b124c7180945be29484ebc1e6c1c43912c77fcb03a7e5853acabb21e5763"
+    },
+    {
+      "asset": "ja-06.webp",
+      "source": "ja/06.jpg",
+      "sha256": "b73293d1004e012e8296be0bd96d4131ae273050dd37b0f4bae4b895c5243219"
+    },
+    {
+      "asset": "ja-07.webp",
+      "source": "ja/07.jpg",
+      "sha256": "7d3ad5abe8076bfe935b03b804c08246f061a3c5d501e2721d9fc5bf9f0fe67d"
+    },
+    {
+      "asset": "ja-08.webp",
+      "source": "ja/08.jpg",
+      "sha256": "0c57c65edbfc8a1525e9e4e7000de4a1ed7b689f3860fd524b7a4f0d5dd1f69a"
+    },
+    {
+      "asset": "ja-09.webp",
+      "source": "ja/09.jpg",
+      "sha256": "0899a4938861a9d03704a4f3aadd9910c7e2adb2f0c807087cd3fb69056446d0"
+    },
+    {
+      "asset": "ja-10.webp",
+      "source": "ja/10.jpg",
+      "sha256": "15e38a18170190afd2d1a5c7d883e668937f03bf0a51d40dfc0a9d225bf2d80e"
+    },
+    {
+      "asset": "ko-03.webp",
+      "source": "ko/03.jpg",
+      "sha256": "a9f56d9314d38799f57f35b7a16aa74ce2c08036113c08af3fc0a1304ed88598"
+    },
+    {
+      "asset": "ko-04.webp",
+      "source": "ko/04.jpg",
+      "sha256": "fa8c1c5160f4a2262bf7bad9983e7a04a90ab8e6265de2f9d08c6f6f176804fc"
+    },
+    {
+      "asset": "ko-05.webp",
+      "source": "ko/05.jpg",
+      "sha256": "d1ef77db6d85c3dbe3fe0faf257e2237857d6bec035394e665a7e37f8b6837db"
+    },
+    {
+      "asset": "ko-06.webp",
+      "source": "ko/06.jpg",
+      "sha256": "e1e0af5a9b5de6de82ebdae9608655145278d444e3aaa2473985d98a061e06ac"
+    },
+    {
+      "asset": "ko-07.webp",
+      "source": "ko/07.jpg",
+      "sha256": "fb99b491d0e5ab8b9d8ced73b44e8cbb7f7dc6db7306e61ec3dae419c29963fe"
+    },
+    {
+      "asset": "ko-08.webp",
+      "source": "ko/08.jpg",
+      "sha256": "c763a23ac02f5e9c5efe6f38032de7915442681562e6d54c67df2a4ea397f558"
+    },
+    {
+      "asset": "ko-09.webp",
+      "source": "ko/09.jpg",
+      "sha256": "a87d054e5ef2081123476e98958b4f8278f23839ad286edd4490d4f7b62b0cbb"
+    },
+    {
+      "asset": "ko-10.webp",
+      "source": "ko/10.jpg",
+      "sha256": "147898daecf67e26c943f9f6f7ce8b44eb18a7c3b4644cdda9e0f2c229b66258"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import * as T from './vendor/three.module.js';
 import {GLTFLoader} from './vendor/gltf/loaders/GLTFLoader.js';
-import {screenSequence} from './screen-sequence.mjs?v=20261223c';
+import {screenSequence} from './screen-sequence.mjs?v=20261223f';
 
 export function mountDuo(host) {
   let renderer;
@@ -15,7 +15,8 @@ export function mountDuo(host) {
   const pose=new T.Group(), shift=new T.Group();scene.add(pose);pose.add(shift);
   const pivot=new T.Group();pivot.position.z=-.0026;shift.add(pivot);
   const inside=new T.MeshBasicMaterial({toneMapped:false,side:T.DoubleSide}),outside=new T.MeshBasicMaterial({toneMapped:false});
-  let firstDraw=null;
+  let firstDraw=null,gradeCycle=null;
+  function stopGradeCycle(){clearTimeout(gradeCycle);gradeCycle=null;}
   let loaded=false,disabled=false,current='',poseMode='',token=0,raf=0,fold=0,yaw=Math.PI,roll=.045,pitch=-.055,tentAmount=0,change=null,focused=false;
   let touchId=null,aimX=0,aimY=0,dragX=0,dragY=0,last=0,bodyIdleYaw=0,bodyIdlePitch=0,bodyIdleRoll=0,idleEpoch=performance.now(),visible=true,userPaused=false;
   const reduce=matchMedia('(prefers-reduced-motion: reduce)'), hostStage=host.closest('.stage'), visual=host.closest('.visual');
@@ -180,14 +181,14 @@ export function mountDuo(host) {
   }
   reduce.addEventListener('change',()=>setPause(userPaused));
   function cancelFirstDraw(){if(firstDraw){firstDraw.resolve(false);firstDraw=null;}}
-  function clear(){token++;cancelFirstDraw();screenInner.clear();screenOuter.clear();change=null;current='';poseMode='';canvas.classList.remove('ready');}
+  function clear(){stopGradeCycle();token++;cancelFirstDraw();screenInner.clear();screenOuter.clear();change=null;current='';poseMode='';canvas.classList.remove('ready');}
   canvas.addEventListener('webglcontextlost',()=>{clear();disabled=true;observer.disconnect();watching.disconnect();host.dispatchEvent(new Event('duofallback'));});
   const poses={
-    outer:[Math.PI-.023,2*Math.PI-.25,-Math.PI/2,-.055,0],
-    cover:[Math.PI-.023,2*Math.PI-.25,.04,-.055,0],
-    half:[1.08,Math.PI+.48,Math.PI/2,-.12,0],
-    open:[0,Math.PI,.045,-.055,0],
-    tent:[2.19,-.37,-Math.PI/2,-.475,1]
+    outer:[Math.PI-.023,2*Math.PI+.25,-Math.PI/2,-.055,0],
+    cover:[Math.PI-.023,2*Math.PI+.25,-.04,-.055,0],
+    half:[1.08,Math.PI-.48,Math.PI/2,-.12,0],
+    open:[0,Math.PI-.20,-.045,-.055,0],
+    tent:[2.19,.37,-Math.PI/2,-.475,1]
   };
   function targetPose(mode,animate=true,delay=0){
     // A screen-only selection must not touch an in-flight fold or idle clock.
@@ -219,23 +220,34 @@ export function mountDuo(host) {
   return {
     preload(){},
     clear,setPause,
-    async showGrade(poseName,url,animate){
+    async showGrade(poseName,urls,animate){
       if(disabled)return false;
-      const id=++token;cancelFirstDraw();
+      stopGradeCycle();const id=++token;cancelFirstDraw();
       try{await model;}catch{return false;}
       if(id!==token||disabled)return false;
       const outer=poseName==='outer',half=poseName==='half';
       const frame=outer?screenOuter:screenInner;
-      if(!await frame.showStill(url,outer||half)||id!==token)return false;
+      if(!await frame.showStill(urls[0],outer||half)||id!==token)return false;
       // Stop the other display's old app sequence but retain its last texture.
       (outer?screenInner:screenOuter).clear();
       current='grade-'+poseName;
       targetPose(outer?'outer':half?'half':'open',animate);
-      return ready(id);
+      if(!await ready(id))return false;
+      if(urls.length>1&&!noMotion()){
+        let i=0;
+        const advance=async()=>{
+          if(id!==token||disabled||noMotion())return;
+          i=(i+1)%urls.length;
+          await frame.showStill(urls[i],outer||half,true);
+          if(id===token&&!disabled&&!noMotion())gradeCycle=setTimeout(advance,3200);
+        };
+        gradeCycle=setTimeout(advance,3200);
+      }
+      return true;
     },
     async show(key,url,_direction,animate,onComplete){
       if(disabled)return false;
-      const id=++token;cancelFirstDraw();
+      stopGradeCycle();const id=++token;cancelFirstDraw();
       try{await model;}catch{return false;}
       if(id!==token||disabled)return false;
       const opening=!poseMode&&key==='open'&&!noMotion(),tent=key==='tent';

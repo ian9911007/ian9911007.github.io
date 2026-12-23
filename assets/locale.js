@@ -38,10 +38,14 @@
   }
   const linkKeys={
     '跳到主要內容':'skip','Skip to content':'skip','作品':'apps','軟體作品':'apps','Apps':'apps','所有軟體':'allApps','All apps':'allApps','支援':'support','取得支援':'support','Support':'support','Privacy':'privacy','隱私權政策':'privacy','支援與隱私權':'helpPrivacy','模型來源':'credits','回作品首頁':'allAppsHome',
-    '拾光相簿':'albumName','使用說明':'support','使用說明與聯絡':'supportContact','Support & contact':'supportContact','隱私權政策 →':'privacy','Privacy policy →':'privacy','Read the privacy policy':'readPrivacy','Get Bridge for Mac':'bridgeGet','Setup guide →':'setupGuide','Download free Bridge 1.0 ↗':'bridgeDownload','Installation & compatibility':'install','official download page':'officialDownload',"Apple's privacy policy":'applePrivacy','privacy policy':'privacy','Apple iPhone Duo 技術規格':'appleSpecs'
+    '拾光相簿':'albumName','使用說明':'support','使用說明與聯絡':'supportContact','Support & contact':'supportContact','隱私權政策 →':'privacy','Privacy policy →':'privacy','Read the privacy policy':'readPrivacy','Get Bridge for Mac':'bridgeGet','Setup guide →':'setupGuide','Download free Bridge ↗':'bridgeDownload','Download free Bridge 1.0 ↗':'bridgeDownload','Installation & compatibility':'install','official download page':'officialDownload',"Apple's privacy policy":'applePrivacy','privacy policy':'privacy','Apple iPhone Duo 技術規格':'appleSpecs'
   };
   const titles={'/':'siteTitle','/apps/nostalgia-album/':'albumTitle','/apps/grade-weft/':'gradeTitle','/support/':'supportTitle','/model-credits/':'creditTitle','/apps/nostalgia-album/support/':'albumSupportTitle','/apps/nostalgia-album/privacy/':'albumPrivacyTitle','/apps/grade-weft/support/':'gradeSupportTitle','/apps/grade-weft/privacy/':'gradePrivacyTitle'};
   for(const node of document.querySelectorAll('[data-i18n]'))replace(node,t(node.dataset.i18n,node.textContent));
+  for(const img of document.querySelectorAll('[data-album-store-shot]')){
+    const locale=lang==='en'?'en-US':lang;img.src='/assets/album-features/'+locale+'-'+img.dataset.albumStoreShot+'.webp';
+    if(img.dataset.altI18n)img.alt=t(img.dataset.altI18n,img.alt);
+  }
   for(const node of document.querySelectorAll('a, .brand span, .feature-grid article span, .eyebrow')){
     if(node.closest('[data-i18n]')||node.children.length)continue;
     const old=node.textContent.trim();

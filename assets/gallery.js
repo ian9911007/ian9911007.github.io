@@ -29,7 +29,7 @@
   let scenes=allScenes.filter(scene=>scene.app===activeApp);
   if (!scenes.length) return;
   const nodes = Object.fromEntries(['title','description','link','visual','live','copy'].map(name=>[name,doc.getElementById('scene-'+name)]));
-  const steps=stage.querySelector('.steps'),appSwitch=stage.querySelector('.app-switch'),sceneNote=doc.getElementById('scene-note');
+  const steps=stage.querySelector('.steps'),appSwitch=stage.querySelector('.app-switch');
   const chromeTint=doc.querySelector('meta[name=theme-color]');
   const artMount=nodes.visual.querySelector('.art-mount');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +55,7 @@
     if(scene.gradePose&&reduced.matches){duo?.clear();duoHost.hidden=true;duoHost.classList.remove('has-webgl');return;}
     if(scene.gradePose&&duo){
       const id=++sceneRun;
-      duo.showGrade(scene.gradePose,scene.gradeTexture,animate).then(ok=>{if(id===sceneRun){duoHost.classList.toggle('has-webgl',ok);staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},6500);}});return;
+      duo.showGrade(scene.gradePose,scene.gradeTextures||[scene.gradeTexture],animate).then(ok=>{if(id===sceneRun){duoHost.classList.toggle('has-webgl',ok);staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},scene.gradeTextures?scene.gradeTextures.length*3200+1300:6500);}});return;
     }
     if(!scene.capture){duo?.clear();duoHost.classList.remove('has-webgl');const id=sceneRun;staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},6000);return;}
     if(!duo||(landing&&scene.capture==='open'&&reduced.matches))return;
@@ -68,7 +68,7 @@
       if(id===sceneRun)duoHost.classList.toggle('has-webgl',ok);
     });
   }
-  if(allScenes.some(s=>s.capture||s.gradePose))import(new URL('duo-motion.mjs?v=20261223e',doc.currentScript.src).href).then(({mountDuo})=>{
+  if(allScenes.some(s=>s.capture||s.gradePose))import(new URL('duo-motion.mjs?v=20261223f',doc.currentScript.src).href).then(({mountDuo})=>{
     duo=mountDuo(duoHost);
     if(!duo)return;
     duoHost.addEventListener('duofallback',()=>duoHost.classList.remove('has-webgl'));
@@ -112,7 +112,6 @@
       doc.body.dataset.theme=s.theme;
       doc.body.dataset.app=s.app.id;
       doc.documentElement.dataset.activeApp=s.app.id;
-      if(sceneNote){sceneNote.hidden=false;sceneNote.classList.toggle('is-reserved',s.app.id!=='grade-weft');}
       doc.documentElement.dataset.showcaseTheme=s.theme;
       const floor=getComputedStyle(doc.documentElement).getPropertyValue('--showcase-floor').trim();
       if(floor&&chromeTint)chromeTint.content=floor;
@@ -121,7 +120,8 @@
       const product=doc.body.dataset.catalog!=='all';
       nodes.link.href=product?(s.app.store || s.app.support):s.app.href;
       nodes.link.replaceChildren(doc.createTextNode((product?t(s.app.store?'store':'support',s.app.store?'View on the App Store':'Support'):t(s.app.id==='grade-weft'?'exploreGrade':'exploreAlbum','Explore '+s.app.name))+' '),e('span','↗'));
-      nodes.link.lastElementChild.setAttribute('aria-hidden','true');
+      if(product&&s.app.store)nodes.link.lastElementChild?.remove();
+      else nodes.link.lastElementChild?.setAttribute('aria-hidden','true');
       if(!initialCover)artMount.prepend(item);
       renderDuo(s,direction,animate);
       buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
