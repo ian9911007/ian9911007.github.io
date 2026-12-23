@@ -1,6 +1,6 @@
 # Grade Weft three-device staging preview
 
-**Not published or final imagery.** The animation is ready for staging; replace the three reference screen textures with Ian's requested current real-device captures after Grade Weft's connection/monitoring issue is resolved. Keep the visible preview notice until all source captures are verified.
+**Not published or final imagery.** The animation is ready for staging; the iPad slot is now updated to the physical build 514 capture; the iPhone and Duo remain earlier real references with known differences. Keep the visible preview notice until their final source captures are verified.
 
 ## Models
 
@@ -13,7 +13,7 @@
 
 | Runtime slot | Current real reference | Pending required real capture |
 | --- | --- | --- |
-| assets/grade-weft/models/tablet-hdr.webp | Grade Weft build 411 physical iPad HDR + single monitor, source HDR-411-iPad-Pro-13.png, SHA-256 bc47202f7a5d4ce553108c169a996dddd551dff4430d906a06dac5e1c2b4f8b1 | Current build iPad landscape HDR + five-way preview |
+| assets/grade-weft/models/tablet-hdr.webp | Grade Weft 1.0 (514), physical iPad Pro, English HDR + five-view preview with green connected indicator, 3200×2400 source home-514-513-media/Raw/02-hdr-five-view.png, SHA-256 a5f617d358b280d6bf2312d80c1cb55c1d4d0ced6da89635d20b9a7871d3818f; WebP scales to 2000×1500 | Verified current capture, no replacement needed |
 | assets/grade-weft/models/phone-log.webp | Build 480 Debug iPhone 18 Pro simulator English LOG screenshot 02-log.png, SHA-256 625e036a1b8942119226a917d143b903f512a7e196307e5f6bfe9f0268d53139 | Current physical iPhone 15 Pro Max landscape LOG capture |
 | assets/grade-weft/custom.webp | Existing physical Duo 1.0 (480) linked YRGB curve screenshot; see grade-weft/captures.json | Current physical Duo unfolded inner portrait curves + dual monitoring |
 
@@ -28,3 +28,5 @@ Final preview checks: both viewport sizes reported WebGL ready with all three ac
 - iPad: 9903e00df1273ff09801e7beab1ccbc16a50a059b04c6caaa59303a520abf99f
 - iPhone: c93244778ef69fa851f222c86c8cfb06a7b3b8fe23b10cd66ff2a756351b170d
 - unchanged Duo: 8ff17c05f2c73a4fcdc86b1c0c8f9c1f92bc80d6bcfe3aa674e4f029a901586e
+
+2026-12-24: actual iPad English HDR + five-view was updated and the desktop/mobile and reduced-motion checks were repeated without changing the animation. The prior iPhone simulator image and English Duo single-view curves remain explicitly reference-only.
