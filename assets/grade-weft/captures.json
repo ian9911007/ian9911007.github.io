@@ -24,7 +24,9 @@
     "app_version": "1.0 (480)",
     "screen": "custom.webp",
     "fallback": "framed-custom.webp",
-    "frame": "Apple official Night Sky Inner Open Portrait"
+    "frame": "Apple official Night Sky Inner Open Portrait",
+    "curve_mode": "linked YRGB",
+    "capture_language": "en"
   },
   {
     "capture": "04-hue-hue.png",
@@ -67,5 +69,14 @@
     "screen": "scopes-quad.webp",
     "fallback": "framed-scopes-quad.webp",
     "frame": "Apple official Night Sky Inner Open Landscape"
+  },
+  {
+    "capture": "14-custom-separate-r-portrait-green.png",
+    "source_sha256": "db2fcebdfa8fef5ff6845fe3600a295fb7cc64d93941524139b93c35f4199c60",
+    "device": "physical iPhone Duo",
+    "app_version": "1.0 (481)",
+    "capture_language": "zh-Hant",
+    "curve_mode": "separate, R selected with actual control point and green readback",
+    "screen": "custom-separate-r.webp"
   }
 ]
