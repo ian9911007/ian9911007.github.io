@@ -26,3 +26,5 @@ window.APP_CATALOG = [{
     {label:'Scopes', title:['See the signal.','See the difference.'], description:'Open the inner display for live monitoring and RGB parade on supported configurations.', theme:'grade', image:'/assets/grade-weft/framed-monitor.webp', artwork:'wide', gradePose:'monitor', gradeTexture:'/assets/grade-weft/monitor.webp'},
   ]
 }];
+
+if(window.SiteLocale){const {t}=window.SiteLocale;window.APP_CATALOG.forEach(app=>{const a=app.id==='nostalgia-album';app.name=a?t('albumName'):app.name;app.summary=t(a?'albumSummary':'gradeSummary');app.scenes.forEach((scene,i)=>{const key=(a?'album':'grade')+i;scene.label=t(key+'Label');scene.title=t(key+'Title').split('\n');scene.description=t(key+'Desc');});});}

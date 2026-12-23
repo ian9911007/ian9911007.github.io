@@ -1,6 +1,7 @@
 'use strict';
 (() => {
   const catalog = window.APP_CATALOG || [];
+  const t=window.SiteLocale?.t||((k,f)=>f||k);
   const doc = document;
   const stage = doc.querySelector('.stage');
   const list = doc.querySelector('[data-app-list]');
@@ -17,20 +18,22 @@
   }
   const support = doc.querySelector('[data-support-list]');
   if (support && catalog.length) support.replaceChildren(...catalog.map(app=>{
-    const item=e('section','','section'), name=e('h2',app.name), guide=e('a',app.id==='grade-weft'?'Support & contact':'使用說明與聯絡','button'), policy=e('a',app.id==='grade-weft'?'Privacy policy →':'隱私權政策 →');
+    const item=e('section','','section'), name=e('h2',app.name), guide=e('a',t('supportContact','Support & contact'),'button'), policy=e('a',t('privacy','Privacy policy')+' →');
     guide.href=app.support;policy.href=app.privacy;item.append(name,guide,policy);return item;
   }));
   if (!stage) return;
   const entries = catalog.filter(app=>doc.body.dataset.catalog==='all' || app.id===doc.body.dataset.catalog);
   const allScenes = entries.flatMap(app=>app.scenes.map(scene=>({app,...scene})));
-  let activeApp=entries[0],scenes=allScenes.filter(scene=>scene.app===activeApp);
+  let activeApp=entries[0];
+  if(doc.body.dataset.catalog==='all'){try{const saved=sessionStorage.getItem('ian-apps-active');sessionStorage.removeItem('ian-apps-active');activeApp=entries.find(a=>a.id===saved)||activeApp;}catch{}}
+  let scenes=allScenes.filter(scene=>scene.app===activeApp);
   if (!scenes.length) return;
   const nodes = Object.fromEntries(['title','description','link','visual','live','copy'].map(name=>[name,doc.getElementById('scene-'+name)]));
   const steps=stage.querySelector('.steps'),appSwitch=stage.querySelector('.app-switch'),sceneNote=doc.getElementById('scene-note');
   const chromeTint=doc.querySelector('meta[name=theme-color]');
   const artMount=nodes.visual.querySelector('.art-mount');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  let duo=null,sceneRun=0,sceneFinished=false,landing=true,staticTimer=null;
+  let duo=null,sceneRun=0,sceneFinished=false,landing=activeApp.id==='nostalgia-album',staticTimer=null;
   const atmosphere=e('div','','atmosphere');
   atmosphere.setAttribute('aria-hidden','true');
   for(let n=0;n<16;n++){
@@ -93,7 +96,7 @@
   }):[];
   if(appSwitch)appSwitch.replaceChildren(...appButtons);
   function continueAfterScene(){
-    if(!sceneFinished||scenes.length<2||reduced.matches||doc.hidden||steps.querySelector(':focus-visible'))return;
+    if(!sceneFinished||scenes.length<2||reduced.matches||doc.hidden||steps.querySelector(':focus-visible')||appSwitch?.querySelector(':focus-visible'))return;
     go(current+1,false,1,true);
   }
   function go(i,announce=false,direction=1,automatic=false){
@@ -117,12 +120,12 @@
       nodes.description.textContent=s.description;
       const product=doc.body.dataset.catalog!=='all';
       nodes.link.href=product?(s.app.store || s.app.support):s.app.href;
-      nodes.link.replaceChildren(doc.createTextNode((product?(s.app.store?'在 App Store 查看':'使用說明'):(s.app.id==='grade-weft'?'Explore Grade Weft':'認識'+s.app.name))+' '),e('span','↗'));
+      nodes.link.replaceChildren(doc.createTextNode((product?t(s.app.store?'store':'support',s.app.store?'View on the App Store':'Support'):t(s.app.id==='grade-weft'?'exploreGrade':'exploreAlbum','Explore '+s.app.name))+' '),e('span','↗'));
       nodes.link.lastElementChild.setAttribute('aria-hidden','true');
       if(!initialCover)artMount.prepend(item);
       renderDuo(s,direction,animate);
       buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
-      if(announce)nodes.live.textContent=s.app.name+'，'+s.label+'，第 '+(n+1)+' 幕，共 '+scenes.length+' 幕';
+      if(announce)nodes.live.textContent=s.app.name+' · '+s.label+' · '+t('scene','Scene')+' '+(n+1)+' / '+scenes.length;
       if(animate){
         const copy=nodes.copy;copy.getAnimations().forEach(a=>a.cancel());
         if(!duo || !s.capture) item.animate([{transform:'translateX('+direction*15+'%) scale(.93)',opacity:.25},{transform:'none',opacity:1}],{duration:550,easing:'cubic-bezier(.17,.86,.28,1)'});
