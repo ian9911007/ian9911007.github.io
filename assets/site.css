@@ -254,3 +254,15 @@ body.showcase[data-app=grade-weft]{
 :root[lang=ko] .album-feature-copy h3{font-family:"AppleMyungjo","Noto Serif KR",serif}
 :root[lang=zh-Hans] .album-feature-copy h3{font-family:"Songti SC","Noto Serif SC",serif}
 @media(max-width:760px){.album-feature-grid{grid-template-columns:1fr}.album-feature-copy{padding:20px}.album-feature-actions{margin-top:26px!important}}
+
+/* Accessible reduced-motion/no-WebGL fallback uses the same genuine device
+   captures without claiming to render the hardware meshes. */
+.showcase[data-app=grade-weft] .trio-still img{inset:auto;height:auto;max-height:none;filter:drop-shadow(0 12px 18px #0007);border:2px solid #73747d;border-radius:9px;object-fit:contain;background:#101015}
+.showcase[data-app=grade-weft] .trio-still .trio-tablet{width:65%;left:18%;top:6%;transform:rotate(-2deg)}
+.showcase[data-app=grade-weft] .trio-still .trio-phone{width:40%;left:9%;bottom:13%;transform:rotate(-3deg)}
+.showcase[data-app=grade-weft] .trio-still .trio-duo{width:32%;right:6%;bottom:9%;transform:rotate(2deg)}
+
+@media(min-width:521px){.showcase[data-catalog=all][data-app=grade-weft] .steps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+.trio-preview-note{position:absolute;right:8px;top:5px;z-index:3;font-size:.68rem;color:#c6d1d9;background:#252a37dd;padding:3px 9px;border-radius:20px;border:1px solid #b6c5cc26}
+.trio-preview-note[hidden]{display:none}

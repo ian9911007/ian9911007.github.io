@@ -46,6 +46,7 @@
     atmosphere.append(dot);
   }
   nodes.visual.prepend(atmosphere);
+  const previewNote=e('span',t('trioPreview','Reference screens · preview'), 'trio-preview-note');previewNote.hidden=true;nodes.visual.append(previewNote);
   const duoHost=e('div','','duo-stage');
   artMount.append(duoHost);
   let current=0;
@@ -55,7 +56,7 @@
     if(scene.gradePose&&reduced.matches){duo?.clear();duoHost.hidden=true;duoHost.classList.remove('has-webgl');return;}
     if(scene.gradePose&&duo){
       const id=++sceneRun;
-      duo.showGrade(scene.gradePose,scene.gradeTextures||[scene.gradeTexture],animate).then(ok=>{if(id===sceneRun){duoHost.classList.toggle('has-webgl',ok);staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},scene.gradeTextures?scene.gradeTextures.length*3200+1300:6500);}});return;
+      duo.showGrade(scene.gradePose,scene.gradeTextures||[scene.gradeTexture],animate,scene.gradeDevices).then(ok=>{if(id===sceneRun){duoHost.classList.toggle('has-webgl',ok);staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},scene.gradeTextures?scene.gradeTextures.length*3200+1300:6500);}});return;
     }
     if(!scene.capture){duo?.clear();duoHost.classList.remove('has-webgl');const id=sceneRun;staticTimer=setTimeout(()=>{if(id===sceneRun){sceneFinished=true;continueAfterScene();}},6000);return;}
     if(!duo||(landing&&scene.capture==='open'&&reduced.matches))return;
@@ -68,7 +69,7 @@
       if(id===sceneRun)duoHost.classList.toggle('has-webgl',ok);
     });
   }
-  if(allScenes.some(s=>s.capture||s.gradePose))import(new URL('duo-motion.mjs?v=20261223f',doc.currentScript.src).href).then(({mountDuo})=>{
+  if(allScenes.some(s=>s.capture||s.gradePose))import(new URL('duo-motion.mjs?v=20261224trio1',doc.currentScript.src).href).then(({mountDuo})=>{
     duo=mountDuo(duoHost);
     if(!duo)return;
     duoHost.addEventListener('duofallback',()=>duoHost.classList.remove('has-webgl'));
@@ -77,6 +78,13 @@
   }).catch(()=>{});
   function still(s){
     const object=e('div','','device-art '+(s.capture ? 'photo-capture is-'+s.capture : (s.artwork==='wide' ? 'wide-app-art' : 'app-icon-art')));
+    if(s.gradePose==='trio'){
+      object.classList.add('trio-still');
+      for(const [key,url] of Object.entries({tablet:s.gradeDevices.tablet,phone:s.gradeDevices.phone,duo:s.gradeTexture})){
+        const img=e('img');img.className='trio-'+key;img.src=url;img.alt='';img.draggable=false;object.append(img);
+      }
+      return object;
+    }
     const img=e('img');img.src=s.image||s.app.icon;img.alt='';img.draggable=false;
     object.append(img);return object;
   }
@@ -110,6 +118,7 @@
       const animate=(announce||automatic)&&!reduced.matches && typeof artMount.animate==='function';
       const item=initialCover||still(s);
       doc.body.dataset.theme=s.theme;
+      previewNote.hidden=!s.previewNote;
       doc.body.dataset.app=s.app.id;
       doc.documentElement.dataset.activeApp=s.app.id;
       doc.documentElement.dataset.showcaseTheme=s.theme;
