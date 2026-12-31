@@ -266,3 +266,19 @@ body.showcase[data-app=grade-weft]{
 
 .trio-preview-note{position:absolute;right:8px;top:5px;z-index:3;font-size:.68rem;color:#c6d1d9;background:#252a37dd;padding:3px 9px;border-radius:20px;border:1px solid #b6c5cc26}
 .trio-preview-note[hidden]{display:none}
+
+/* Journey Map — actual sample capture, a compact independent feature switch. */
+.journey-feature{max-width:1360px;margin:clamp(32px,6vw,76px) auto 0;padding:clamp(20px,4vw,50px);border:1px solid #795b4130;border-radius:24px;background:#fff9eb;box-shadow:0 10px 35px #734c2610;color:#493a31}
+.journey-copy{max-width:780px;margin-bottom:clamp(18px,3vw,32px)}
+.journey-copy h2{font-size:clamp(2rem,4.6vw,3.7rem);letter-spacing:-.045em;line-height:1.12;margin:10px 0 18px}
+.journey-copy p{line-height:1.65}
+.journey-switch{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 10px}
+.journey-switch button{appearance:none;border:1px solid #c7ad94;border-radius:999px;background:#fff8ee;color:#60432e;padding:11px 19px;font:inherit;font-weight:650;cursor:pointer}
+.journey-switch button[aria-pressed=true]{background:#e7c9a6;border-color:#b68a62;color:#38281d}
+.journey-switch button:focus-visible{outline:2px solid #927052;outline-offset:3px}
+.journey-style-description{color:#79573c;font-weight:650;margin:10px 0 0}
+.journey-note{font-size:.78rem;color:#775f4c;margin:12px 0 0}
+.journey-figure{margin:0;overflow:hidden;border:1px solid #bca17a55;border-radius:15px;background:#eadbc6}
+.journey-figure img{display:block;width:100%;height:auto;aspect-ratio:2622/1206;object-fit:contain}
+@media(max-width:640px){.journey-figure img{aspect-ratio:910/1206}.journey-switch button{padding:10px 14px}}
+.journey-figure figcaption{padding:9px 13px;color:#775f4c;font-size:.72rem;line-height:1.45}

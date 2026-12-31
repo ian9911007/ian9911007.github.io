@@ -15,11 +15,12 @@ window.APP_CATALOG = [{
   ]
 },{
   id:'grade-weft', name:'Grade Weft', english:'GRADE WEFT', platform:'iPhone / iPad / Duo',
-  summary:'Precision color control for DaVinci Resolve. App Store release pending.',
+  summary:'Precision color control for DaVinci Resolve. Available on the App Store.',
   icon:'/assets/grade-weft/icon.png', href:'/apps/grade-weft/',
+  store:'https://apps.apple.com/app/id6833362178',
   support:'/apps/grade-weft/support/', privacy:'/apps/grade-weft/privacy/',
   scenes:[
-    {label:'Color Wheels', title:['Color,','within reach.'], description:'Direct, tactile color-wheel control from the outer display. Grade Weft is in TestFlight; public release pending.', theme:'grade', image:'/assets/grade-weft/framed-outer.webp', artwork:'wide', gradePose:'outer', gradeTexture:'/assets/grade-weft/outer.webp'},
+    {label:'Color Wheels', title:['Color,','within reach.'], description:'Direct, tactile color-wheel control from the outer display. Grade Weft is available on the App Store.', theme:'grade', image:'/assets/grade-weft/framed-outer.webp', artwork:'wide', gradePose:'outer', gradeTexture:'/assets/grade-weft/outer.webp'},
     {label:'LOG', title:['Light.','Under control.'], description:'Shape shadows, midtones and highlights independently with LOG color wheels.', theme:'grade', image:'/assets/grade-weft/framed-log.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/log.webp'},
     {label:'Curves', title:['Every curve.','Every detail.'], description:'Fine-tune your grade with editable YRGB curves and precise control points.', theme:'grade', image:'/assets/grade-weft/framed-custom.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/custom.webp', gradeTextures:['/assets/grade-weft/custom.webp','/assets/grade-weft/custom-separate-r.webp']},
     {label:'Color Curves', title:['Shape the','spectrum.'], description:'Target individual color ranges with hue, saturation and luminance curves.', theme:'grade', image:'/assets/grade-weft/framed-hue.webp', artwork:'wide', gradePose:'half', gradeTexture:'/assets/grade-weft/hue.webp', gradeTextures:['/assets/grade-weft/hue.webp','/assets/grade-weft/hue-sat.webp','/assets/grade-weft/hue-lum.webp']},

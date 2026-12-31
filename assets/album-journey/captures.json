@@ -1,0 +1,38 @@
+[
+  {
+    "style": "watercolor",
+    "source": "02-Watercolor.png",
+    "source_sha256": "db5f402d634847ccf245d7f29123373e319cd8561941785491f2ffde79feacab",
+    "build": "2.4 (198)",
+    "device": "iPhone 18 Pro simulator",
+    "fixture": "14 CC0 public photo sample locations; documented in 198 release guide",
+    "derivatives": [
+      "watercolor.webp",
+      "watercolor-detail.webp"
+    ]
+  },
+  {
+    "style": "antique",
+    "source": "03-Antique.png",
+    "source_sha256": "cb1f6802655aa605fb57814ddbb596a240d0b1c4236aa7f0c23375df9e2c3aa5",
+    "build": "2.4 (198)",
+    "device": "iPhone 18 Pro simulator",
+    "fixture": "14 CC0 public photo sample locations; documented in 198 release guide",
+    "derivatives": [
+      "antique.webp",
+      "antique-detail.webp"
+    ]
+  },
+  {
+    "style": "treasure",
+    "source": "04-Treasure.png",
+    "source_sha256": "51f8d83a73650cf9b67a9386bbfc35787da390b4989574658bc74776e435c0e2",
+    "build": "2.4 (198)",
+    "device": "iPhone 18 Pro simulator",
+    "fixture": "14 CC0 public photo sample locations; documented in 198 release guide",
+    "derivatives": [
+      "treasure.webp",
+      "treasure-detail.webp"
+    ]
+  }
+]

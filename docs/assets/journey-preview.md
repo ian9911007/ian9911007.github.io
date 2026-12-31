@@ -1,0 +1,7 @@
+# Journey Map preview sources
+
+Public website update, 2026-12-31. Nostalgia Album 2.4 (216) has shipped. This is an **earlier native app preview (2.4 build 198)**, not a screenshot of build 216, and is labeled on the product page because later releases adjusted map controls and layout. The source release for the three images is `2.4-198-Journey-20261229`, commit `72ade7e02894270829e3e1a1b26b3f77f6df38da`. Its release guide documents one iPhone 18 Pro simulator fixture made from 14 publicly sourced CC0 photos of Taiwan (not an owner photo library); its validation separately records all six styles on that same fixture. The images show the same public map scene without any owner account or personal photos or GPS. SHA-256 values match the release manifest, and source originals remain untouched. Derivatives are resized WebP; mobile detail crops the map section of the left-hand leaf without altering the map's pixels. No generated UI or location imagery.
+
+Source map data as documented in the 198 release guide: Natural Earth 5.1.2 (public domain), NOAA ETOPO1, GeoNames cities500 (CC BY 4.0). The product page includes linked attribution. Photo source identities and SHA-256 checks are recorded in the original release guide; no source photos are included in the website copies.
+
+The page demonstrates the map styles by switching screenshots only. Native map gestures and point navigation are described in copy, not simulated as a live map. Custom styles remain part of the customization pack.
